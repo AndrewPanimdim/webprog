@@ -3,11 +3,17 @@
 }
 
 body {
-  font-family: "bungee", sans-serif;
+  font-family: "arial", sans-serif;
   background-color:black;
   color:white ;
   font-size: 17px;
 }
+
+#moreaboutme{
+  background-color: pink;
+  color: black ;
+}
+
 
 .grid-container {
   display: grid;
