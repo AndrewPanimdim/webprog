@@ -50,7 +50,7 @@ const PROJECTS = [
         image: 'assets/images/projects/asl.gif',
         imageAlt: 'ASL Reader project preview',
         speed: 0.30,
-        repoUrl: 'https://github.com/AndrewPanimdim',
+        repoUrl: 'https://github.com/AndrewPanimdim/mini-ASL-reader-ML-',
         repoText: 'VIEW REPO ',
         websiteUrl: null,
     },
