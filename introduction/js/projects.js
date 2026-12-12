@@ -1,25 +1,27 @@
-
 /* ========================================
    PROJECT DATA
 ======================================== */
 
 // CHANGE: Edit this array to add, remove, or update projects.
 // Each object represents one project card.
+// Set websiteUrl to null or omit it if a project has no live site.
 
 const PROJECTS = [
 
     {
         number: '01',
         category: 'WEB DEVELOPMENT',
-        title: 'Personal Portfolio',
+        title: 'practice website',
         description:
-            'A personal website showcasing my background, projects, and development journey.',
-        stack: 'HTML · CSS · JAVASCRIPT',
-        image: 'assets/images/projects/portfolio.gif',
+            'A personal website to practice ts vite frameworks.',
+        stack: 'Typescript · HTML/CSS · JavaScript · Python · Vite',
+        image: 'assets/images/projects/andrewpanimdim.gif',
         imageAlt: 'Personal portfolio website preview',
-        speed: 0.12,
-        link: 'https://github.com/AndrewPanimdim',
-        linkText: 'VIEW ON GITHUB'
+        speed: 0.32,
+        repoUrl: 'https://github.com/AndrewPanimdim/andrewpanimdim',
+        repoText: 'VIEW REPO ',
+        websiteUrl: 'https://andrewpanimdim.vercel.app',
+        
     },
 
     {
@@ -27,13 +29,15 @@ const PROJECTS = [
         category: 'SOFTWARE DEVELOPMENT',
         title: 'N-Routes',
         description:
-            'A project exploring data structures, algorithms, and route-related problem solving.',
-        stack: 'TYPESCRIPT · JAVASCRIPT',
+            'a Data Structures and Algorithms subject requirement, created mainly to show the realistic usecase of path finding algorithms',
+        stack: 'Python · JavaScript · Render · Nominatim',
         image: 'assets/images/projects/nroutes.gif',
         imageAlt: 'N-Routes project preview',
-        speed: 0.14,
-        link: 'https://github.com/AndrewPanimdim',
-        linkText: 'VIEW ON GITHUB'
+        speed: 0.34,
+        repoUrl: 'https://github.com/AndrewPanimdim/nroute',
+        repoText: 'VIEW REPO ',
+        websiteUrl: 'https://nroutes.onrender.com/',
+        
     },
 
     {
@@ -41,27 +45,29 @@ const PROJECTS = [
         category: 'MACHINE LEARNING',
         title: 'ASL Reader',
         description:
-            'An experimental application exploring American Sign Language recognition through machine learning.',
+            'An experiment i did during break to explore machine learning, an American Sign Language recognition through machine learning mediapipe hand landmarks.',
         stack: 'PYTHON · MACHINE LEARNING',
         image: 'assets/images/projects/asl.gif',
         imageAlt: 'ASL Reader project preview',
-        speed: 0.10,
-        link: 'https://github.com/AndrewPanimdim',
-        linkText: 'VIEW ON GITHUB'
+        speed: 0.30,
+        repoUrl: 'https://github.com/AndrewPanimdim',
+        repoText: 'VIEW REPO ',
+        websiteUrl: null,
     },
 
     {
         number: '04',
         category: 'SOFTWARE DEVELOPMENT',
-        title: 'Appliance Control',
+        title: 'first year website practice',
         description:
-            'A project exploring appliance control and software-based interaction.',
-        stack: 'PYTHON · SOFTWARE DEVELOPMENT',
-        image: 'assets/images/projects/appliance-control.png',
+            'A little hardcoded project to mainly experiment and learn JavaScript and HTML/CSS during my first year college.',
+        stack: 'JavaScript · HTML/CSS',
+        image: 'assets/images/projects/portfolio.gif',
         imageAlt: 'Appliance Control project preview',
-        speed: 0.13,
-        link: 'https://github.com/AndrewPanimdim',
-        linkText: 'VIEW ON GITHUB'
+        speed: 0.33,
+        repoUrl: 'https://andrewspracticewebsite.vercel.app',
+        repoText: 'VIEW REPO ',
+        websiteUrl: null,
     },
 
     {
@@ -73,9 +79,10 @@ const PROJECTS = [
         stack: 'HTML · CSS · JAVASCRIPT',
         image: 'assets/images/projects/experiment.gif',
         imageAlt: 'Web development experiment preview',
-        speed: 0.11,
-        link: 'https://github.com/AndrewPanimdim',
-        linkText: 'VIEW ON GITHUB'
+        speed: 0.31,
+        repoUrl: 'https://github.com/AndrewPanimdim?tab=repositories',
+        repoText: 'VIEW REPO',
+        websiteUrl: null,
     }
 
 ];
@@ -101,6 +108,18 @@ function createElement(tag, className, text) {
     return element;
 }
 
+// Configures external link attributes consistently.
+function createExternalLink(href, text, className = '') {
+
+    const anchor = createElement('a', className, text);
+
+    anchor.href = href;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+
+    return anchor;
+}
+
 
 // Creates one complete project card.
 function createProjectCard(project) {
@@ -120,7 +139,17 @@ function createProjectCard(project) {
     // CHANGE: Individual image movement speed.
     image.style.setProperty('--speed', project.speed);
 
-    imageContainer.appendChild(image);
+    // Prefer websiteUrl for the image link when available, otherwise fall back to repoUrl.
+    const primaryUrl = project.websiteUrl || project.repoUrl;
+
+    if (primaryUrl) {
+        const imageLink = createExternalLink(primaryUrl, '', 'project-image-link');
+        imageLink.setAttribute('aria-label', `${project.title} preview`);
+        imageLink.appendChild(image);
+        imageContainer.appendChild(imageLink);
+    } else {
+        imageContainer.appendChild(image);
+    }
 
 
     // Project information.
@@ -146,15 +175,25 @@ function createProjectCard(project) {
         project.stack
     );
 
-    const link = createElement(
-        'a',
-        '',
-        `${project.linkText} ↗`
-    );
+    const linksContainer = createElement('div', 'project-links');
 
-    link.href = project.link;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    if (project.repoUrl) {
+        const repoLink = createExternalLink(
+            project.repoUrl,
+            project.repoText || 'VIEW ON GITHUB',
+            'project-link repo-link'
+        );
+        linksContainer.appendChild(repoLink);
+    }
+
+    if (project.websiteUrl) {
+        const websiteLink = createExternalLink(
+            project.websiteUrl,
+            project.websiteText || '',
+            'project-link website-link'
+        );
+        linksContainer.appendChild(websiteLink);
+    }
 
 
     // Assemble project information.
@@ -162,9 +201,12 @@ function createProjectCard(project) {
         category,
         title,
         description,
-        stack,
-        link
+        stack
     );
+
+    if (linksContainer.childNodes.length > 0) {
+        info.appendChild(linksContainer);
+    }
 
     // Assemble the complete card.
     article.append(

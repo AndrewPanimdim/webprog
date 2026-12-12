@@ -9,14 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuToggle = document.querySelector('#menu-toggle');
     const navLinks = document.querySelector('#nav-links');
 
-    // CHANGE: Optional chaining prevents errors if an element is missing.
     menuToggle?.addEventListener('click', () => {
 
         const isOpen = navLinks?.classList.toggle('open') ?? false;
 
         menuToggle.setAttribute('aria-expanded', isOpen);
     });
-
 
     // Close mobile navigation after clicking a link.
     navLinks?.querySelectorAll('a').forEach(link => {
@@ -31,7 +29,85 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // Automatically update copyright year.
+    /* ========================================
+       NAVIGATION INTERACTIONS
+    ======================================== */
+
+    const topnav = document.querySelector('.navbar');
+
+    let lastScrollY = window.scrollY;
+    const scrollThreshold = 5;
+
+    window.addEventListener('scroll', () => {
+
+        if (!topnav) return;
+
+        const currentScrollY = window.scrollY;
+        const difference = currentScrollY - lastScrollY;
+
+        // Ignore small movements to prevent flickering.
+        if (Math.abs(difference) < scrollThreshold) return;
+
+        if (currentScrollY <= 10) {
+
+            // Always show expanded navbar at the top.
+            topnav.classList.remove('compressed');
+
+        } else if (difference > 0) {
+
+            // Scrolling down: compress.
+            topnav.classList.add('compressed');
+
+        } else {
+
+            // Scrolling up: expand.
+            topnav.classList.remove('compressed');
+
+        }
+
+        lastScrollY = currentScrollY;
+
+    }, { passive: true });
+
+
+    /* ========================================
+       ACTIVE SECTION HIGHLIGHT
+    ======================================== */
+
+    const sections = document.querySelectorAll('main section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (!entry.isIntersecting) return;
+
+            links.forEach(link => {
+
+                const isActive =
+                    link.getAttribute('href') === `#${entry.target.id}`;
+
+                link.classList.toggle('active', isActive);
+
+            });
+
+        });
+
+    }, {
+        // Detect sections passing through the middle of the screen.
+        rootMargin: '-35% 0px -55% 0px'
+    });
+
+    sections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+
+    /* ========================================
+       COPYRIGHT YEAR
+    ======================================== */
+
     const year = document.querySelector('#year');
 
     if (year) {
@@ -39,8 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // CHANGE: Reusable reveal observer.
-    // Projects created later by projects.js can use their own observer.
+    /* ========================================
+       REVEAL ANIMATIONS
+    ======================================== */
+
     const revealObserver = new IntersectionObserver((entries, observer) => {
 
         entries.forEach(entry => {
@@ -58,43 +136,9 @@ document.addEventListener('DOMContentLoaded', () => {
         threshold: 0.15
     });
 
-
     // Observe elements already present in the HTML.
     document.querySelectorAll('.reveal').forEach(element => {
         revealObserver.observe(element);
-    });
-
-
-    // Highlight the active navigation section.
-    const sections = document.querySelectorAll('main section[id]');
-    const links = document.querySelectorAll('.nav-links a');
-
-    const sectionObserver = new IntersectionObserver((entries) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                links.forEach(link => {
-
-                    link.classList.toggle(
-                        'active',
-                        link.getAttribute('href') === `#${entry.target.id}`
-                    );
-
-                });
-
-            }
-
-        });
-
-    }, {
-        rootMargin: '-35% 0px -55% 0px'
-    });
-
-
-    sections.forEach(section => {
-        sectionObserver.observe(section);
     });
 
 });
