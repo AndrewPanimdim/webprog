@@ -1,0 +1,233 @@
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .section {
+        padding: 110px 6%;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .about-image {
+        height: 450px;
+    }
+
+    .project {
+        gap: 35px;
+    }
+
+    .project-image {
+        height: 330px;
+    }
+
+    /* CHANGE: Reduce the image collage spacing on tablets. */
+    .interest-visuals {
+        gap: 15px;
+    }
+
+    .interest-frame-one {
+        grid-column: 1 / 7;
+        height: 340px;
+    }
+
+    .interest-frame-two {
+        grid-column: 8 / 13;
+        height: 420px;
+        margin-top: 60px;
+    }
+
+    .interest-frame-three {
+        grid-column: 3 / 11;
+        height: 320px;
+        margin-top: 20px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-title {
+        letter-spacing: -5px;
+    }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 70px;
+        padding: 0 6%;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+    }
+
+    .menu-toggle span {
+        width: 23px;
+        height: 1px;
+        background: white;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        gap: 0;
+
+        padding: 15px 6%;
+        background: #101010;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .section {
+        padding: 90px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+        letter-spacing: -2px;
+    }
+
+    .hero {
+        min-height: 90vh;
+        padding-top: 130px;
+    }
+
+    .hero-title {
+        font-size: clamp(55px, 14vw, 85px);
+        letter-spacing: -4px;
+    }
+
+    .hero-bottom {
+        font-size: 8px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image {
+        height: 400px;
+    }
+
+    .interests {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        margin-top: 100px;
+    }
+
+    /* CHANGE: Two-column image collage on mobile. */
+    .interest-visuals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .interest-frame-one {
+        grid-column: 1;
+        height: 260px;
+    }
+
+    .interest-frame-two {
+        grid-column: 2;
+        height: 320px;
+        margin-top: 45px;
+    }
+
+    .interest-frame-three {
+        grid-column: 1 / -1;
+        height: 280px;
+        margin-top: 10px;
+    }
+
+    .project,
+    .project:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project:nth-child(even) .project-image {
+        order: 0;
+    }
+
+    .project-image {
+        height: 300px;
+    }
+
+    .project-info h3 {
+        font-size: 27px;
+    }
+
+    .experience {
+        margin-top: 100px;
+    }
+
+    .experience-item {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .gallery-card {
+        height: 220px;
+    }
+
+    .contact {
+        min-height: 75vh;
+    }
+
+    .contact-title {
+        font-size: clamp(55px, 13vw, 80px);
+        letter-spacing: -4px;
+    }
+
+    .social-links {
+        gap: 20px;
+        margin-top: 65px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 6%;
+        line-height: 1.8;
+    }
+}

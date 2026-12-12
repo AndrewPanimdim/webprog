@@ -1,73 +1,321 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<link rel="stylesheet" href="css/rwd.css?version=0.1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bungee&family=Caacupe+One&family=Changa+One:ital@0;1&family=League+Gothic&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Titan+One&display=swap" rel="stylesheet">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Andrew Panimdim</title>
+    <meta name="description" content="Personal portfolio of Earl Andrew C. Panimdim.">
+    <meta name="author" content="Earl Andrew C. Panimdim">
 
-  ako si andrew
-  ako si nagid
+    <title>Andrew Panimdim — Personal Portfolio</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Vue 3: required by gallery.js and guestbook.js -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <!-- JavaScript components: keep this order -->
+    <script src="js/animations.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+    <!-- CHANGE: Generates project cards from the PROJECTS array -->
+    <script src="js/projects.js" defer></script>
+
+    <script src="js/gallery.js" defer></script>
+    <script src="js/guestbook.js" defer></script>
 </head>
 
-<body style="background-color: black; color: black;">
+<body>
 
- <p id="demo">A Paragraph.</p>
-<button type="button" onclick="myFunction()">Try it</button> 
-<script src="js/myScript.js"></script>
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo">AP<span>.</span></a>
 
-<div class="grid-container">
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+        </button>
 
-<div class="header"><h1>Hello, <br> I'm Andrew</h1></div>
+        <nav class="nav-links" id="nav-links">
+            <a href="#about">About</a>
+            <a href="#works">Works</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
 
-<div class="content">
-  
-  <h1>About me</h1>
-  
-    <p id="aboutme">Earl is a 2nd Year college student studying at Asia Pacific College. His course is BS Computer Science with Specialization in Cybersecurity and Forensics.</p>
-    
-    <p id="hobbies"> i like coffee, listening to music, playing basketball, and spending time with friends.   </p>
-    
-</div>  
+    <main>
+
+        <!-- HERO -->
+        <section id="home" class="hero section">
+
+            <!-- CHANGE: Hero remains a static background.
+                 The new parallax engine only moves .parallax-image elements. -->
+            <div
+                class="hero-image"
+                role="img"
+                aria-label="Mountain landscape"
+            ></div>
+
+            <div class="hero-content">
+                <p class="eyebrow reveal">PERSONAL PORTFOLIO / 2026</p>
+
+                <h1 class="hero-title reveal">
+                    Andrew<br>
+                    <span>Panimdim.</span>
+                </h1>
+
+                <p class="hero-description reveal">
+                    a second year BS Computer Science student at National University - Asia Pacific College
+
+                </p>
+
+                <a href="#about" class="text-link reveal">
+                    EXPLORE MORE <span>↘</span>
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <span>BASED IN THE PHILIPPINES</span>
+                <span>SCROLL TO DISCOVER ↓</span>
+            </div>
+
+        </section>
 
 
-<div class="moreaboutme">
+        <!-- ABOUT -->
+        <section id="about" class="about section">
 
-  <h2 id="projects-header">projects</h2>
-  
-    <h4 id="projects-sub-header">i like building and learning about softwares</h4>
+            <div class="section-heading reveal">
+                <span class="eyebrow">01 / ABOUT ME</span>
+                <h2>Hello, <br> I'm Andrew</h2>
+            </div>
 
-    <ul>
-  
-      <li id="projectone"> 
+            <div class="about-content">
 
-          <div id="firstyear">my first year college practice website</div>
+                <!-- CHANGE: Container stays fixed; its child image moves. -->
+                <div class="about-image parallax-frame">
+                    <img
+                        class="parallax-image"
+                        src="assets/images/about/LIKOD.jpg"
+                        alt="Personal photograph"
+                        style="--speed: 0.10"
+                        loading="lazy"
+                    >
+                </div>
 
-          <div id="about-firstyear">i built this portfolio website during my first year college to practice HTML, CSS, and JavaScript. hardcoding in the age of ai is not effecient but my goal in building this website is to strengten my foundation in the three basic web programming languages. </div>
+                <div class="about-text reveal">
+                    <span class="eyebrow">eyebrow</span>
 
-          <div id="link">link to my website</div>
+                    <p>
+                        I'm currently a second year BS Computer Science majoring in Cybersecurity
+                        and Forensics.
+                    </p>
 
-      </li>
-  
-      <li id="projecttwo">
+                   
+                </div>
 
-        <div id="SHS">my break practice website</div>
+            </div>
 
-          <div id="about-break"> i built this to practice my css skills during my summer break.  </div>
 
-          <div id="link">link to my website</div>
+            <!-- INTERESTS -->
+            <div class="interests">
 
-      </li>
-  
-    </ul>
+                <div class="interest-intro reveal">
+                    <span class="eyebrow">BEYOND THE CODE</span>
+                    <h2>Things that<br>interest me.</h2>
+                </div>
 
-</div>
+                <div class="interest-list reveal">
+                    <div><span>01</span> Software Development</div>
+                    <div><span>02</span> Cybersecurity</div>
+                    <div><span>03</span> Artificial Intelligence</div>
+                    <div><span>04</span> Basketball</div>
+                    <div><span>05</span> Music & Coffee</div>
+                    <div><span>06</span> Personal Projects</div>
+                </div>
 
-<div class="footer"><p>Resize the browser window to see the responsive effect.</p></div>
+                <p class="interest-note reveal">
+                  Outside of school and coding, I spend time on the court, explore new music, and build small ideas just to see how they work.
+                </p>
+
+                <!-- CHANGE: Three separate parallax image containers.
+                     Replace their image sources and alt text as needed. -->
+                <div class="interest-visuals">
+
+                    <!-- IMAGE 01: Technology / Coding -->
+                    <div class="interest-frame interest-frame-one">
+                        <img
+                            class="parallax-image"
+                            src="assets/images/interests/fts.jpg"
+                            alt="Technology and software development"
+                            style="--speed: 0.12"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <!-- IMAGE 02: Basketball / Sports -->
+                    <div class="interest-frame interest-frame-two">
+                        <img
+                            class="parallax-image"
+                            src="assets/images/interests/tirstrap.jpg"
+                            alt="Basketball and sports"
+                            style="--speed: 0.16"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <!-- IMAGE 03: Personal life / Friends / Experiences -->
+                    <div class="interest-frame interest-frame-three">
+                        <img
+                            class="parallax-image"
+                            src="assets/images/interests/presentation-3.jpg"
+                            alt="Personal interests and experiences"
+                            style="--speed: 0.10"
+                            loading="lazy"
+                        >
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WORKS -->
+        <section id="works" class="works section">
+
+            <div class="section-heading reveal">
+                <span class="eyebrow">02 / SELECTED WORKS</span>
+                <h2>Things I've<br>been working on.</h2>
+
+                <p>
+                    A collection of projects, experiments,
+                    and things I've built while learning.
+                </p>
+            </div>
+
+            <!-- CHANGE: Project cards are generated by projects.js.
+                 Add, remove, or edit projects in its PROJECTS array. -->
+            <div class="project-list" id="project-list"></div>
+
+
+            <!-- EXPERIENCE -->
+            <div class="experience">
+
+                <span class="eyebrow reveal">EDUCATION & EXPERIENCE</span>
+
+                <div class="experience-item reveal">
+                    <span>2025 — PRESENT</span>
+                    <div>
+                        <h3>BS Computer Science</h3>
+                        <p>Cybersecurity and Forensics</p>
+                        <p>National University — Asia Pacific College</p>
+                    </div>
+                </div>
+
+                <div class="experience-item reveal">
+                    <span>ONGOING</span>
+                    <div>
+                        <h3>Independent Learning</h3>
+                        <p>Web Development, Programming, and AI</p>
+                        <p>Personal projects and technical exploration.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GALLERY -->
+        <section id="gallery" class="gallery-section section">
+
+            <div class="section-heading reveal">
+                <span class="eyebrow">03 / VISUAL JOURNAL</span>
+                <h2>A collection<br>of moments.</h2>
+                <p>
+                    A small gallery of images and things
+                    that represent my interests.
+                </p>
+            </div>
+
+            <!-- Vue Gallery -->
+            <div id="gallery-app"></div>
+
+        </section>
+
+
+        <!-- GUESTBOOK -->
+        <section id="guestbook" class="guestbook-section section">
+
+            <div class="section-heading reveal">
+                <span class="eyebrow">04 / GUESTBOOK</span>
+                <h2>Leave a message.</h2>
+                <p>
+                    Have something to say? Leave a message
+                    or share your thoughts.
+                </p>
+            </div>
+
+            <!-- Vue Guestbook -->
+            <div id="guestbook-app"></div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact section">
+
+            <span class="eyebrow reveal">05 / GET IN TOUCH</span>
+
+            <h2 class="contact-title reveal">
+                Have something<br>
+                in mind? Let's<br>
+                <span>connect.</span>
+            </h2>
+
+            <!-- CHANGE: Replace the placeholder email with your real email. -->
+            <a
+                href="mailto:your-email@example.com"
+                class="contact-email reveal"
+            >
+                YOUR-EMAIL@EXAMPLE.COM ↗
+            </a>
+
+            <div class="social-links reveal">
+                <a
+                    href="https://github.com/AndrewPanimdim"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >GITHUB ↗</a>
+
+                <a href="mailto:your-email@example.com">EMAIL ↗</a>
+
+                <a href="resources.html">RESOURCES ↗</a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span>© <span id="year"></span> EARL ANDREW PANIMDIM</span>
+        <span>DESIGNED & DEVELOPED WITH CURIOSITY.</span>
+        <a href="#home">BACK TO TOP ↑</a>
+    </footer>
 
 </body>
 </html>

@@ -1,0 +1,301 @@
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   IMAGE COMPONENTS
+======================================== */
+
+/* General image wrapper */
+.image-frame {
+    position: relative;
+    overflow: hidden;
+}
+
+/* CHANGE:
+   Shared parallax image styling.
+   The image is 130% as tall as its parent and begins
+   15% above the container, leaving room to move. */
+.parallax-frame,
+.interest-frame,
+.project-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 40px;
+}
+
+.parallax-image {
+    position: absolute;
+    top: -35%;
+    left: 0;
+
+    display: block;
+    width: 100%;
+    height: 160%;
+
+    object-fit: cover;
+    will-change: transform;
+
+    transition: filter 0.5s ease;
+}
+
+/* Keep non-parallax images inside ordinary image frames. */
+.image-frame img:not(.parallax-image) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   VUE GALLERY
+======================================== */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-card {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--surface);
+}
+
+.gallery-card img {
+    height: 100%;
+    transition: transform 0.6s;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    font-size: 13px;
+}
+
+
+/* ========================================
+   GALLERY MODAL
+======================================== */
+
+.gallery-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    background: rgba(0,0,0,0.95);
+}
+
+.gallery-modal img {
+    max-width: 900px;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 30px;
+    right: 35px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   GUESTBOOK
+======================================== */
+
+.guestbook {
+    max-width: 750px;
+}
+
+.guestbook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 60px;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    width: 100%;
+    padding: 17px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    outline: none;
+    font-family: var(--font-body);
+}
+
+.guestbook-form input:focus,
+.guestbook-form textarea:focus {
+    border-color: #888;
+}
+
+.guestbook-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.primary-button {
+    align-self: flex-start;
+    padding: 15px 25px;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: opacity 0.3s;
+}
+
+.primary-button:hover {
+    opacity: 0.8;
+}
+
+.guestbook-entry {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.guestbook-entry h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.guestbook-entry p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.guestbook-entry small {
+    display: block;
+    color: var(--muted);
+    margin-top: 12px;
+    font-size: 10px;
+}
+
+
+/* ========================================
+   EMPTY STATES
+======================================== */
+
+.empty-state {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+
+/* ========================================
+   RESOURCES PAGE
+======================================== */
+
+.resources-content {
+    min-height: 100vh;
+    padding-top: 180px;
+}
+
+.resources-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(55px, 9vw, 110px);
+    letter-spacing: -5px;
+    line-height: 1;
+    margin: 35px 0;
+}
+
+.resources-content > p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.resource-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: 75px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+.resource-group h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.resource-group a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.resource-group a:hover {
+    color: var(--text);
+}
+
+.resource-group p,
+.resource-group li {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.resource-group ul {
+    padding-left: 20px;
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .parallax-image {
+        transform: none !important;
+    }
+}
