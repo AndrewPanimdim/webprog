@@ -57,7 +57,7 @@ const PROJECTS = [
 
     {
         number: '04',
-        category: 'SOFTWARE DEVELOPMENT',
+        category: 'WEB DEVELOPMENT',
         title: 'first year website practice',
         description:
             'A little hardcoded project to mainly experiment and learn JavaScript and HTML/CSS during my first year college.',
@@ -72,7 +72,7 @@ const PROJECTS = [
 
     {
         number: '05',
-        category: 'WEB DEVELOPMENT',
+        category: 'DEVELOPMENT',
         title: 'Other Experiments',
         description:
             'A collection of smaller experiments and applications created while learning and exploring new ideas.',
