@@ -208,7 +208,7 @@ button {
             rgba(0,0,0,0.85),
             rgba(0,0,0,0.2)
         ),
-        url('https://github.com/AndrewPanimdim/webprog/blob/feature/4_JEQ_customize_my_website/public/bhs.jpg?raw=true')
+        url('../../public/bhs.jpg')
         center / cover;
 
     opacity: 0.55;
